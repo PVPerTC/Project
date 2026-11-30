@@ -4,7 +4,7 @@
     <title>Heart Disease Mortality in Scotland</title>
     <meta charset="utf-8" />
     <meta name="author" content="  Kitty Hou, Zihan Kong, Wenjie Li, Zhuohang Li" />
-    <meta name="date" content="2026-11-27" />
+    <meta name="date" content="2026-11-30" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link rel="stylesheet" href="xaringan-themer.css" type="text/css" />
   </head>
@@ -25,7 +25,7 @@ class: center, middle, inverse, title-slide
 ### University of Edinburgh
 ]
 .date[
-### 2026-11-27
+### 2026-11-30
 ]
 
 ---
@@ -46,38 +46,23 @@ class: center, middle, inverse, title-slide
 
 ## Research Question
 
-
-### **How did coronary heart disease mortality in Scotland change between 2015 and 2023, and how do age, sex and council area shape these trends?**
+**How did CHD mortality in Scotland change (2015-2023), and how do age, sex and geography shape these trends?**
 
 **Why it matters:**
 
 - Identifying most vulnerable groups.
-
 - Highlighting regions with disproportionately higher mortality rates.
-
 - Helping policymakers and healthcare provider better allocate resources.
-
 - Designing targeted interventions to reduce heart disease mortality.
-
----
 
 ## Data
 
 **Source:** Public Health Scotland - Heart Disease Mortality by Council Area
 
 - **Coverage:** 32 Council Areas + Scotland aggregate, 2015-2024
-
 - **Variables:** year, area, age group, sex, deaths, crude rate, EASR
-
-- **Note:** **2024 figures are provisional**, so they are excluded from modelling (models use 2015-2023)
-
-- **Cleaning:** joined the Data Zone 2022 lookupdictionary to convert alphanumeric zone codes into readable Council Area names, filtered specifically for CHD
-
----
-
-class: center, middle
-
-## Exploratory Data Analysis
+- **Note:** **2024 figures are provisional**, excluded from models(2015-2023 used)
+- **Cleaning:** Filtered  for CHD; mapped Data Zone codes to Council Area names
 
 ---
 
@@ -142,13 +127,7 @@ class: center, middle
 
 ---
 
-class: center, middle
 
-## Linear Regression Analysis
-
-
-
----
 
 ### Regional Modelling: Simple vs. Multiple Linear Regression
 
