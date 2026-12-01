@@ -712,11 +712,7 @@ autocorrelation_df <- diagnostic_df %>%
     .groups = "drop"
   ) %>%
   arrange(desc(lag1_cor))
-
 autocorrelation_df
-x <- c(12, 8, 5, -3, -7)
-
-lag(x)
 ```
 
 ## Summary of Findings
