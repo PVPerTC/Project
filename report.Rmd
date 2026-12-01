@@ -419,8 +419,7 @@ ggplot(regression_df,
   theme_minimal()
 ```
 
-### Graph
-the fitted lines share the same downward slope but have distinct intercepts reflecting regional differences.
+The fitted lines share the same downward slope but have different intercepts, reflecting regional differences. After accounting for area, the estimated mortality rate decreases by approximately 1.68 per 100,000 each year.
 
 ### Actual vs Predicted Mortality Rates
 
