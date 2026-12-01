@@ -369,11 +369,8 @@ model1 <- lm(easr ~ year, data = regression_df)
 
 # Model results
 summary(model1)
-```
 
-The following plot shows the observed mortality rates and the fitted regression line.
-
-```{r simple-regression-plot, echo=FALSE}
+#plot graph
 ggplot(regression_df, aes(x = year, y = easr)) +
   geom_point(color = "steelblue", size = 2) +
   geom_smooth(method = "lm", se = FALSE,
@@ -390,10 +387,11 @@ ggplot(regression_df, aes(x = year, y = easr)) +
 
 ### Limitations of the Simple Model
 
-The simple linear regression plot shows a slight downward trend in CHD mortality rates between 2015 and 2023 ($R^2 = 0.017$, $p = 0.216$). However, the observed mortality rates vary considerably across Council Areas within the same year. This indicates that year alone cannot adequately explain the variation in mortality rates. 
+The simple linear regression plot shows a slight downward trend in CHD mortality rates between 2015 and 2023. However, the year alone cannot adequately explain the variation in mortality rates. 
+
 #### Multiple Linear Regression (Model 2)
 
-The multiple linear regression model includes both year and area, capturing the overall relationship between time and mortality rates while accounting for baseline differences between regions.
+The multiple linear regression model capturing the overall relationship between time and mortality rates while accounting for baseline differences between regions.
 
 ```{r multiple-regression, echo=FALSE}
 # Multiple linear regression
@@ -401,13 +399,7 @@ model2 <- lm(easr ~ year + area, data = regression_df)
 
 # Model results
 summary(model2)
-```
 
-### Multiple Regression Plot
-
-The plot below uses the fitted multiple regression model to display the predicted mortality trends for each Council Area. Because the model uses a common year coefficient ($\beta_{\text{year}} = -1.677$, $p = 0.024$), the fitted lines share the same downward slope but have distinct intercepts reflecting regional differences.
-
-```{r multiple-regression-plot, echo=FALSE}
 # Calculate predicted mortality rates
 regression_df$predicted_easr <- predict(model2)
 
@@ -426,6 +418,9 @@ ggplot(regression_df,
   ) +
   theme_minimal()
 ```
+
+### Graph
+the fitted lines share the same downward slope but have distinct intercepts reflecting regional differences.
 
 ### Actual vs Predicted Mortality Rates
 
