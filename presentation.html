@@ -4,7 +4,7 @@
     <title>Heart Disease Mortality in Scotland</title>
     <meta charset="utf-8" />
     <meta name="author" content="  Kitty Hou, Zihan Kong, Wenjie Li, Zhuohang Li" />
-    <meta name="date" content="2026-11-30" />
+    <meta name="date" content="2026-12-02" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link rel="stylesheet" href="xaringan-themer.css" type="text/css" />
   </head>
@@ -25,7 +25,7 @@ class: center, middle, inverse, title-slide
 ### University of Edinburgh
 ]
 .date[
-### 2026-11-30
+### 2026-12-02
 ]
 
 ---
@@ -131,32 +131,45 @@ class: center, middle, inverse, title-slide
 
 ### Regional Modelling: Simple vs. Multiple Linear Regression
 
+### Regional Modelling: Simple Linear Regression (Model 1)
+
 
 
 .pull-left[
 &lt;img src="presentation_files/figure-html/simple-regression-plot-1.png" alt="" width="100%" /&gt;
 ]
 
-
-
 .pull-right[
-&lt;img src="presentation_files/figure-html/multiple-regression-plot-1.png" alt="" width="100%" /&gt;
+- **Model 1 (Year only):** A slight downward trend in mortality rates.
+
+- **Model fit:** `\(R^2 = 0.017\)`, `\(p = 0.216\)`.
+
+- **Limitation:** The data points are widely spread. Year alone cannot adequately explain the variation.
 ]
-
-- **Model 1(Year only):**  `\(R^2 = 0.017\)`, `\(p = 0.216\)`.  Year alone cannot adequately explain the variation.
-
-- **Model 2(Year + Area):** Adding Council Area increased `\(R^2\)` to **0.743** and reduced the residual SE to 17.796. 
-
-- **Conclusion:** This confirms that regional disparities account for the majority of variation across these areas.
 
 ---
 
-### Actual vs Predicted Mortality Rates
+### Regional Modelling: Multiple Linear Regression (Model 2)
 
+
+
+.pull-left[
+&lt;img src="presentation_files/figure-html/multiple-regression-plot-1.png" alt="" width="100%" /&gt;
+]
+
+.pull-right[
 &lt;img src="presentation_files/figure-html/predicted-vs-actual-1.png" alt="" width="100%" /&gt;
+]
 
-The dashed red line represents perfect predictions. Points closer to this line indicate smaller prediction errors.
+- **Model 2 (Year + Area):** Ten Council Areas (top 5 and bottom 5); same slope, different intercepts.
 
+- **Model fit:** `\(R^2\)` increased from 0.017 to **0.743**, and residual SE decreased to **17.796**.
+
+- **Actual vs Predicted:** Points closer to the red dashed line indicate smaller fitting errors.
+
+- **Conclusion:** Regional differences explain much of the variation in the selected areas.
+
+-**Limit**: However, it assumes the same annual trend for all regions, which may not fully capture regional differences over time.
 ---
 
 ### Demographic Modelling: Age, Sex, and Interaction Effects
@@ -173,15 +186,44 @@ The dashed red line represents perfect predictions. Points closer to this line i
 - **Model 4(Interaction):** Adding an age-sex interaction term significantly improves model fit (`\(F = 136.84\)`, `\(p &lt; 2.2 \times 10^{-16}\)`).
 
 ---
+### Demographic Model Comparison and Diagnostics
 
-### Model Diagnostics
+&lt;style&gt;
+.model4-table table {
+  font-size: 85%;
+  margin: 0 auto;
+}
+.model4-table td, .model4-table th {
+  padding: 4px 8px;
+}
+&lt;/style&gt;
 
-&lt;img src="presentation_files/figure-html/Test-1.png" alt="" width="100%" /&gt;
+.model4-table[
 
-- **Temporal Autocorrelation in Model 2:** Plotting residuals over time across the 10 Council Areas reveals noticeable temporal patterns and positive lag-1 autocorrelation in several regions, indicating multi-year local fluctuations that a single linear slope cannot fully capture.
+|Model   |     R²| Adjusted R²| Residual SE|       RSS|
+|:-------|------:|-----------:|-----------:|---------:|
+|Model 3 | 0.9526|      0.9490|     88.4998| 516926.00|
+|Model 4 | 0.9937|      0.9929|     33.0407|  68776.43|
+]
+
+&lt;img src="presentation_files/figure-html/model4-diagnostics-1.png" alt="" width="80%" style="display: block; margin: auto;" /&gt;
+&lt;style&gt;
+.model4-notes {
+  font-size: 85%;
+  line-height: 1.25;
+}
+.model4-notes li p {
+  margin: 6px 0;
+}
+&lt;/style&gt;
+
+.model4-notes[
+- **Model improvement:** Adjusted `\(R^2\)` increased from 0.9490 to 0.9929, while residual SE decreased from 88.4998 to 33.0407.
+
+- **Limitations:** Residual diagnostics suggest potential heteroscedasticity and departures from normality.
 
 - **Heteroscedasticity and Boundary Issues in Model 4:** Variance increasing with higher mortality rates in older age groups; p-values should be interpreted with caution. Fitted values for 0-44 years females eventually fall below zero, which is impossible for a mortality rate.
-
+]
 ---
 
 ## Summary of Findings
