@@ -107,9 +107,9 @@ style_xaringan(
 
 **Why it matters:**
 
-- Identifying the most vulnerable  demographic groups
-- Highlighting regions with disproportionately higher mortality rates
-- Inform resource allocations and targeted interventions
+- Identifies the most vulnerable  demographic groups
+- Highlights regions with disproportionately higher mortality rates
+- Informs resource allocation and targeted interventions
 
 ## Data
 
