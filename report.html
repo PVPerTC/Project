@@ -11,7 +11,7 @@
 
 <meta name="author" content="by: Zhuohang Li, Zihan Kong, Wenjie Li, Kitty Hou" />
 
-<meta name="date" content="2026-12-01" />
+<meta name="date" content="2026-12-03" />
 
 <title>Heart Disease Mortality in Scotland</title>
 
@@ -353,7 +353,7 @@ display: none;
 <h1 class="title toc-ignore">Heart Disease Mortality in Scotland</h1>
 <h4 class="author">by: Zhuohang Li, Zihan Kong, Wenjie Li, Kitty
 Hou</h4>
-<h4 class="date">2026-12-01</h4>
+<h4 class="date">2026-12-03</h4>
 
 </div>
 
@@ -696,9 +696,29 @@ below zero, which is impossible for a mortality rate.</p></li>
 </div>
 <div id="summary-of-findings" class="section level2">
 <h2>Summary of Findings</h2>
+<p>For regional differences, year alone explains little variation (Model
+1: R² = 0.017), whereas adding Council Area raises R² to 0.743.
+High-mortality areas (e.g., Glasgow City) had nearly double the rates of
+low-mortality areas, and this gap persisted over time. For demographic
+differences, rates rise sharply with age, and male rates are over twice
+female rates. The sex gap widens from 3.45 (0–44 years) to 419.57
+(75plus years) per 100,000, requiring an age × sex interaction (adjusted
+R² 0.9490 → 0.9929). Interventions should target older men and
+high-mortality areas.</p>
 </div>
 <div id="limitations-and-ethical-considerations" class="section level2">
 <h2>Limitations and Ethical Considerations</h2>
+<p>This study is subject to several limitations. As all data are
+aggregated, area-level associations cannot be inferred at the individual
+level (ecological fallacy). Small populations and provisional 2024 data
+make some rates unstable, and the Top/Bottom 5 group means are
+unweighted averages. Both regression models assume a single linear
+slope, ignoring temporal autocorrelation and heteroscedasticity;
+notably, Model 4 predicts impossible negative rates for younger females.
+The models also lack adjustment for deprivation, smoking, and healthcare
+access, so area effects are not causal. Ethically, while the data are
+public and non-identifiable, publishing area rankings risks stigmatising
+communities and should be framed in structural terms.</p>
 </div>
 <div id="references" class="section level2">
 <h2>References</h2>
@@ -708,6 +728,18 @@ Council Area Version 2.0. Scottish Health and Social Care Open Data. <a href="ht
 <li><p>Scottish Government (2026) Data Zone 2022. Scottish Health and
 Social Care Open Data. <a href="https://www.opendata.nhs.scot/dataset/geography-codes-and-labels/resource/4ba68159-7373-4f73-9429-bf4018b00357" class="uri">https://www.opendata.nhs.scot/dataset/geography-codes-and-labels/resource/4ba68159-7373-4f73-9429-bf4018b00357</a></p></li>
 </ol>
+</div>
+<div id="acknowledgement" class="section level2">
+<h2>Acknowledgement</h2>
+<p>We used ChatGPT to brainstorm possible research questions and
+approaches at the start of the project. The final research question and
+direction were decided by the authors. We used ChatGPT to discuss
+wrangling and explain certain tidyverse R code workflow and improve the
+clarity of our written explanations. We did not copy any code or text
+directly, and verified any advice through our own R coding and
+interpretation. We used ChatGPT to suggest alternative modeling ideas
+and interpretation of model results for our project. All suggestions
+were verified, and all final decisions made by authors.</p>
 </div>
 
 

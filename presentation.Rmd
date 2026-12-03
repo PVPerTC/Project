@@ -1,6 +1,6 @@
 ---
 title: "Heart Disease Mortality in Scotland"
-subtitle: "Analyzing the Impact of Year, Age, Sex and Geography (2015-2024)"
+subtitle: "Analyzing the Impact of Year, Age, Sex and Geography (2015-2023)"
 author: "<br> Kitty Hou, Zihan Kong, Wenjie Li, Zhuohang Li"
 institute: "University of Edinburgh"
 date: "`r Sys.Date()`"
@@ -103,14 +103,13 @@ style_xaringan(
 
 ## Research Question
 
-**How did CHD mortality in Scotland change (2015-2023), and how do age, sex and geography shape these trends?**
+**How did coronary heart disease mortality in Scotland change between 2015 and 2023, and how do age, sex and geography shape these trends?**
 
 **Why it matters:**
 
-- Identifying most vulnerable groups.
-- Highlighting regions with disproportionately higher mortality rates.
-- Helping policymakers and healthcare provider better allocate resources.
-- Designing targeted interventions to reduce heart disease mortality.
+- Identifying the most vulnerable  demographic groups
+- Highlighting regions with disproportionately higher mortality rates
+- Inform resource allocations and targeted interventions
 
 ## Data
 
@@ -391,7 +390,7 @@ ggplot(
 
 - **Subset analysis:** We compared the 5 highest-mortality authorities vs. the five lowest-mortality authorities. 
 
-- ** Regional Disparity:** High-mortality areas (e.g. East Ayrshire, Glasgow City) experienced nearly **double** the rate of lowest-mortality ares.
+- ** Regional Disparity:** High-mortality areas (e.g. East Ayrshire, Glasgow City) experienced nearly **double** the rate of lowest-mortality areas.
 - **Persistence:** This regional gap persisted throughout 2015–2023.
 
 ---
@@ -699,20 +698,27 @@ par(mfrow = c(1, 1))
 
 ## Summary of Findings
 
-- **Geographical Variation:** Adding Council Area to the regional regression model increased $R^2$ from 0.017 to 0.743 (and adjusted $R^2$ from 0.006 to 0.711), while reducing the residual standard error from 32.986 to 17.796. This confirms that regional disparities account for the majority of variation across these areas.
+**Regional differences (Year & Area):**
+- Year alone explains little (Model 1: R² = 0.017); adding Area raises R² to 0.743.
+- High-mortality areas (e.g. Glasgow City) had nearly double the rates of low-mortality areas; the gap persisted.
 
-- **Demographic Interaction:** Incorporating the interaction between age group and sex significantly improved the demographic model ($R^2 = 0.9937$), demonstrating that the excess mortality experienced by males widens substantially in middle and older age groups rather than remaining constant.
+**Demographic differences (Year, Age & Sex):**
+- Rates rise sharply with age; male rates are over twice female rates.
+- The sex gap widens from 3.45 (0–44) to 419.57 (75plus), requiring an age × sex interaction (Adj. R² 0.9490 → 0.9929).
+
+**Implication:** Target older men and high-mortality areas.
 
 ---
 
 ## Limitations and Ethical Considerations
 
-- **Subset Selection:** The regional regression models only included ten Council Areas selected from the highest and lowest mortality extremes. Therefore, the findings may not represent intermediate regions across Scotland.
+- **Data limits:** Aggregated data cannot infer individual risk (ecological fallacy); small populations and provisional 2024 data make some rates unstable; top/bottom 5 are unweighted averages.
 
-- **Linear Model Assumptions:** Assuming a single constant annual slope across all regions and demographic cohorts can lead to residual autocorrelation and unrealistic negative rate predictions in low-mortality groups (0-44 years females). Future work could apply Poisson or generalised linear models to address non-negativity and heteroscedasticity.
+- **Model assumptions:** Linear models assume a single slope, ignoring temporal autocorrelation. Model 4 shows heteroscedasticity and predicts impossible negative rates for young females.
 
-- **Aggregated Data and Ethics:** Because the dataset consists of publicly available, aggregated population statistics from Public Health Scotland, there are no individual privacy concerns. However, because the data are aggregated at the Council Area level, we cannot infer individual-level risk factors (such as smoking or socioeconomic deprivation), and care should be taken to interpret regional differences in terms of healthcare resource allocation rather than stigmatising specific communities.
+- **Confounding:** We could not adjust for deprivation, smoking, or healthcare access, so area effects are not causal.
 
+- **Ethics:** Data are public and non-identifiable, but ranking areas by mortality risks stigmatising communities.
 
 ---
 
@@ -722,6 +728,7 @@ par(mfrow = c(1, 1))
 
 2. Scottish Government (2026) Data Zone 2022. Scottish Health and Social Care Open Data. https://www.opendata.nhs.scot/dataset/geography-codes-and-labels/resource/4ba68159-7373-4f73-9429-bf4018b00357
 
-.footnote[
-*Note: Generative AI was used to assist with R code debugging and improving the clarity of written explanations.*
-]
+## Acknowledgement
+
+We used ChatGPT to brainstorm possible research questions and approaches at the start of the project. The final research question and direction were decided by the authors. We used ChatGPT to discuss wrangling and explain certain tidyverse R code workflow and improve the clarity of our written explanations. We did not copy any code or text directly, and verified any advice through our own R coding and interpretation. We used ChatGPT to suggest alternative modeling ideas and interpretation of model results for our project. All suggestions were verified, and all final decisions made by authors.
+
