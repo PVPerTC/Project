@@ -497,7 +497,7 @@ ggplot(regression_df,
 
 - **Conclusion:** Regional differences explain much of the variation in the selected areas.
 
--**Limit**: However, it assumes the same annual trend for all regions, which may not fully capture regional differences over time.
+- **Limit**: However, it assumes the same annual trend for all regions, which may not fully capture regional differences over time.
 ---
 
 ### Demographic Modelling: Age, Sex, and Interaction Effects
@@ -698,15 +698,15 @@ par(mfrow = c(1, 1))
 
 ## Summary of Findings
 
-**Regional differences (Year & Area):**
-- Year alone explains little (Model 1: R² = 0.017); adding Area raises R² to 0.743.
-- High-mortality areas (e.g. Glasgow City) had nearly double the rates of low-mortality areas; the gap persisted.
+**Regional differences: How do year and area relate to mortality?**
+- **Area is strongly related to mortality; year is not.** Year alone explains very little, but adding Council Area dramatically improves the model.
+- High-mortality areas (e.g. Glasgow City) have nearly double the rates of low-mortality areas, and this gap persists.
 
-**Demographic differences (Year, Age & Sex):**
-- Rates rise sharply with age; male rates are over twice female rates.
-- The sex gap widens from 3.45 (0–44) to 419.57 (75plus), requiring an age × sex interaction (Adj. R² 0.9490 → 0.9929).
+**Demographic differences: How do year, age, sex, and their interaction relate to mortality?**
+- **Age and sex are strongly related to mortality.** Rates rise sharply with age, and male rates are more than twice female rates.
+- **The interaction is highly significant.** The sex gap widens massively with age, proving that the effect of sex depends on age.
 
-**Implication:** Target older men and high-mortality areas.
+**Implication:** Public health interventions must target older men and high-mortality regions.
 
 ---
 
