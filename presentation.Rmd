@@ -490,13 +490,9 @@ ggplot(regression_df,
 ]
 
 - **Model 2 (Year + Area):** Ten Council Areas (top 5 and bottom 5); same slope, different intercepts.
-
 - **Model fit:** $R^2$ increased from 0.017 to **0.743**, and residual SE decreased to **17.796**.
-
 - **Actual vs Predicted:** Points closer to the red dashed line indicate smaller fitting errors.
-
 - **Conclusion:** Regional differences explain much of the variation in the selected areas.
-
 - **Limit**: However, it assumes the same annual trend for all regions, which may not fully capture regional differences over time.
 ---
 
