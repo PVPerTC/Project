@@ -99,27 +99,29 @@ style_xaringan(
 )
 ```
 
-
-
-## Research Question
+.pull-left[
+### Research Question
 
 **How did coronary heart disease mortality in Scotland change between 2015 and 2023, and how do age, sex and geography shape these trends?**
 
-**Why it matters:**
+**Why chose coronary heart disease morality:**
+- make our disease definition stays clear
+- mixing different heart conditions with different risks to could hide real patterns
 
-- Identifies the most vulnerable  demographic groups
+**Why it matters:**
+- Identifies the most vulnerable demographic groups
 - Highlights regions with disproportionately higher mortality rates
 - Informs resource allocation and targeted interventions
-
-## Data
+]
+.pull-right[
+### Data
 
 **Source:** Public Health Scotland - Heart Disease Mortality by Council Area
-
 - **Coverage:** 32 Council Areas + Scotland aggregate, 2015-2024
-- **Variables:** year, area, age group, sex, deaths, crude rate, EASR
+- **Variables:** year, area, age group, sex, deaths, crude rate(age group comparisons), EASR(the rate excluding age-gender)
 - **Note:** **2024 figures are provisional**, excluded from models(2015-2023 used)
-- **Cleaning:** Filtered  for CHD; mapped Data Zone codes to Council Area names
-
+- **Cleaning:** Filtered for CHD; mapped Data Zone codes to Council Area names
+]
 ---
 
 ### National Trend of Coronary Heart Disease Mortality (2015-2024)
@@ -250,7 +252,7 @@ ggplot(
 
 - **Age Group:** Mortality rates rise sharply with age. While rates in the 0-44 years group remain close to zero, mortality increases substantially in older cohorts and peaks in the 75plus years group.
 
-- **Sex:** Male crude mortality rates remain consistently more than twice as high as female rates.
+- **Sex:** Male crude mortality rates remain consistently nearly twice as high as female rates.
 
 - *(2024 data are provisional)*
 
