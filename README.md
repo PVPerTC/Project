@@ -6,7 +6,7 @@ This is a template repository for your group project. One of your group members 
 - Kitty Hou (s3002254), kyu96947-cloud
 - Zhuohang Li (s2980728), PVPerTC
 - Zihan Kong (s2778821), kongzihan846-design
-- Wenjie Li (), LiWenjie1234
+- Wenjie Li (s2813344), LiWenjie1234
 
 
 

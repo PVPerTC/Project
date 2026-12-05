@@ -1,4 +1,4 @@
----
+--- 
 title: "Heart Disease Mortality in Scotland"
 subtitle: "Analyzing the Impact of Year, Age, Sex and Geography (2015-2023)"
 author: "<br> Kitty Hou, Zihan Kong, Wenjie Li, Zhuohang Li"

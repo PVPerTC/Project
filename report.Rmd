@@ -537,11 +537,15 @@ demographic_df %>%
 ```
 
 Formula :
-$$\begin{aligned}
-\widehat{\text{crude\_rate}} = -66.606 &- 5.292 \cdot \text{year\_centered} \\
-&+ 72.388 \cdot \text{age}_{45\text{-}64} + 250.967 \cdot \text{age}_{65\text{-}74} + 932.312 \cdot \text{age}_{75+} \\
-&+ 181.954 \cdot \text{gender}_{\text{Male}}
-\end{aligned}$$
+$$
+\begin{aligned}
+\widehat{y} ={}& -66.606 - 5.292t \\
+&+ 72.388A_{45-64} \\
+&+ 250.967A_{65-74} \\
+&+ 932.312A_{75+} \\
+&+ 181.954G
+\end{aligned}
+$$
 
 To capture this compounding effect,  Model 4: crude_rate ~ year_centered + age_group * gender.
 
@@ -557,14 +561,18 @@ summary(model4)
 ```
 
 Formula:
-$$\begin{aligned}
-\widehat{\text{crude\_rate}} = 22.649 &- 5.292 \cdot \text{year\_centered} \\
-&+ 32.398 \cdot \text{age}_{45\text{-}64} + 142.002 \cdot \text{age}_{65\text{-}74} + 724.249 \cdot \text{age}_{75+} \\
-&+ 3.446 \cdot \text{gender}_{\text{Male}} \\
-&+ 79.980 \cdot (\text{age}_{45\text{-}64} \times \text{gender}_{\text{Male}}) \\
-&+ 217.928 \cdot (\text{age}_{65\text{-}74} \times \text{gender}_{\text{Male}}) \\
-&+ 416.125 \cdot (\text{age}_{75+} \times \text{gender}_{\text{Male}})
-\end{aligned}$$
+$$
+\begin{aligned}
+\widehat{y} ={}& 22.649 - 5.292t \\
+&+ 32.398A_{45-64} \\
+&+ 142.002A_{65-74} \\
+&+ 724.249A_{75+} \\
+&+ 3.446G \\
+&+ 79.980(A_{45-64} \times G) \\
+&+ 217.928(A_{65-74} \times G) \\
+&+ 416.125(A_{75+} \times G)
+\end{aligned}
+$$
 
 ANOVA confirms that the age_group * gender interaction significantly improves fit ($F = 136.84$, $p < 2.2 \times 10^{-16}$), cutting RSS from 516,926 to 68,776 and raising adjusted $R^2$ from 0.9490 to 0.9929.
 
