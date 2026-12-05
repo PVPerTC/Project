@@ -573,6 +573,20 @@ $$
 &+ 416.125(A_{75+} \times G)
 \end{aligned}
 $$
+$$
+t=\mathrm{Year}-2015,\quad
+A_j=
+\begin{cases}
+1,& \mathrm{AgeGroup}=j\\
+0,& \mathrm{otherwise}
+\end{cases}
+\quad
+G=
+\begin{cases}
+1,& \mathrm{Male}\\
+0,& \mathrm{Female}
+\end{cases}
+$$
 
 ANOVA confirms that the age_group * gender interaction significantly improves fit ($F = 136.84$, $p < 2.2 \times 10^{-16}$), cutting RSS from 516,926 to 68,776 and raising adjusted $R^2$ from 0.9490 to 0.9929.
 
