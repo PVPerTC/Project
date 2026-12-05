@@ -620,6 +620,19 @@ year_centered + age_group * gender.</p>
 &amp;+ 217.928(A_{65-74} \times G) \\
 &amp;+ 416.125(A_{75+} \times G)
 \end{aligned}
+\]</span> <span class="math display">\[
+t=\mathrm{Year}-2015,\quad
+A_j=
+\begin{cases}
+1,&amp; \mathrm{AgeGroup}=j\\
+0,&amp; \mathrm{otherwise}
+\end{cases}
+\quad
+G=
+\begin{cases}
+1,&amp; \mathrm{Male}\\
+0,&amp; \mathrm{Female}
+\end{cases}
 \]</span></p>
 <p>ANOVA confirms that the age_group * gender interaction significantly
 improves fit (<span class="math inline">\(F = 136.84\)</span>, <span class="math inline">\(p &lt; 2.2 \times 10^{-16}\)</span>), cutting RSS
