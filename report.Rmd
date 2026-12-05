@@ -129,7 +129,7 @@ Breaking down national crude mortality rates by age group and sex reveals strong
 
 Age Group: Mortality rates rise sharply with age. While rates in the 0-44 years group remain close to zero, mortality increases substantially in older cohorts and peaks in the 75plus years group, which also exhibits the largest absolute decline between 2015 and 2024.
 
-Sex: Male crude mortality rates remain consistently more than twice as high as female rates throughout the entire observation period.
+Sex: Male crude mortality rates remain consistently nearly twice as high as female rates throughout the entire observation period.
 
 
 ```{r age-plot, echo=FALSE}

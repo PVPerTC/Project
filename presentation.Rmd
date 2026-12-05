@@ -104,7 +104,7 @@ style_xaringan(
 
 **How did coronary heart disease mortality in Scotland change between 2015 and 2023, and how do age, sex and geography shape these trends?**
 
-**Why chose coronary heart disease morality:**
+**Why chose coronary heart disease mortality:**
 - make our disease definition stays clear
 - mixing different heart conditions with different risks to could hide real patterns
 
@@ -151,7 +151,7 @@ ggplot(time_df, aes(x = year, y = easr)) +
 ]
 
 .pull-right[
-- **National baseline:** CHD mortality across Scotland declined steadily from 2015 to 2024
+- **National baseline:** CHD mortality across Scotland declined steadily from 2015 to 2023
 
 - **Recent trend:** A slight flattening around 2020-2021
 
@@ -443,7 +443,7 @@ ggplot(regression_df, aes(x = year, y = easr)) +
 
 - **Model fit:** $R^2 = 0.017$, $p = 0.216$.
 
-- **Limitation:** The data points are widely spread. Year alone cannot fully explain the variation.
+- **Limitations:** The data points are widely spread. Year alone cannot fully explain the variation.
 - **Formula:** $$\widehat{\text{easr}} = 3521.504 - 1.677 \cdot \text{year}$$
 ]
 
@@ -492,10 +492,10 @@ ggplot(regression_df,
 - **Model 2 (Year + Area):** Ten Council Areas (top 5 and bottom 5); same slope, different intercepts.
 - **Model fit:** $R^2$ increased from 0.017 to **0.743**, and residual SE decreased to **17.796**.
 
--**Formula:**$$\widehat{\text{easr}} = 3504.2792 - 1.6767 \cdot \text{year} + \gamma_i$$
+$$\widehat{\text{easr}} = 3504.2792 - 1.6767 \cdot \text{year} + \gamma_i$$
 - **Actual vs Predicted:** Points closer to the fitting line indicate smaller fitting errors.
 - **Conclusion:** Regional differences explain much of the variation in the selected areas.
-- **Limit**: However, it assumes the same annual trend for all regions, which may not fully capture regional differences over time.
+- **Limitations**: However, it assumes the same annual trend for all regions, which may not fully capture regional differences over time.
 ---
 
 ### Demographic Modelling: Age, Sex, and Interaction Effects
@@ -697,7 +697,7 @@ par(mfrow = c(1, 1))
 ## Summary of Findings
 
 **Regional differences: How do year and area relate to mortality?**
-- **Area is strongly related to mortality; year is not.** Year alone explains very little, but adding Council Area dramatically improves the model.
+- Year alone explains very little, but adding Council Area dramatically improves the model.
 - High-mortality areas (e.g. Glasgow City) have nearly double the rates of low-mortality areas, and this gap persists.
 
 **Demographic differences: How do year, age, sex, and their interaction relate to mortality?**
@@ -728,5 +728,5 @@ par(mfrow = c(1, 1))
 
 ## Acknowledgement
 
-We used ChatGPT to brainstorm possible research questions and approaches at the start of the project. The final research question and direction were decided by the authors. We used ChatGPT to discuss wrangling and explain certain tidyverse R code workflow and improve the clarity of our written explanations. We did not copy any code or text directly, and verified any advice through our own R coding and interpretation. We used ChatGPT to suggest alternative modeling ideas and interpretation of model results for our project. All suggestions were verified, and all final decisions made by authors.
+We used ChatGPT to discuss wrangling and explain certain tidyverse R code workflow and improve the clarity of our written explanations. We used ChatGPT to suggest alternative modeling ideas and interpretation of model results for our project. All suggestions were verified, and all final decisions made by authors.
 
