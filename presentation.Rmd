@@ -392,7 +392,10 @@ ggplot(
 
 - **Subset analysis:** We compared the 5 highest-mortality authorities vs. the five lowest-mortality authorities. 
 
-- ** Regional Disparity:** High-mortality areas (e.g. East Ayrshire, Glasgow City) experienced nearly **double** the rate of lowest-mortality areas.
+- **Regional Disparity:** High-mortality areas (e.g. East Ayrshire, Glasgow City) experienced nearly 
+
+- **double** the rate of lowest-mortality areas.
+
 - **Persistence:** This regional gap persisted throughout 2015–2023.
 
 ---
@@ -411,7 +414,7 @@ regression_df <- chd_df %>%
 
 ### Regional Modelling: Simple vs. Multiple Linear Regression
 
-### Regional Modelling: Simple Linear Regression (Model 1)
+#### Regional Modelling: Simple Linear Regression (Model 1)
 
 ```{r simple-regression, echo=FALSE}
 # Simple linear regression
@@ -441,22 +444,19 @@ ggplot(regression_df, aes(x = year, y = easr)) +
 - **Model fit:** $R^2 = 0.017$, $p = 0.216$.
 
 - **Limitation:** The data points are widely spread. Year alone cannot fully explain the variation.
+- **Formula:** $$\widehat{\text{easr}} = 3521.504 - 1.677 \cdot \text{year}$$
 ]
 
 ---
-
-### Regional Modelling: Multiple Linear Regression (Model 2)
-
+#### Regional Modelling: Multiple Linear Regression (Model 2)
 ```{r multiple-regression, echo=FALSE}
 # Multiple linear regression
 model2 <- lm(easr ~ year + area, data = regression_df)
 ```
-
 .pull-left[
 ```{r multiple-regression-plot, echo=FALSE, fig.width=8, fig.height=4.5}
 # Calculate predicted mortality rates
 regression_df$predicted_easr <- predict(model2)
-
 # Plot predicted trends for each area
 ggplot(regression_df,
        aes(x = year, y = predicted_easr,
@@ -473,7 +473,6 @@ ggplot(regression_df,
   theme_minimal(base_size = 12)
 ```
 ]
-
 .pull-right[
 ```{r predicted-vs-actual, echo=FALSE, fig.width=8, fig.height=4.5}
 ggplot(regression_df,
@@ -490,9 +489,10 @@ ggplot(regression_df,
   theme_minimal(base_size = 12)
 ```
 ]
-
 - **Model 2 (Year + Area):** Ten Council Areas (top 5 and bottom 5); same slope, different intercepts.
 - **Model fit:** $R^2$ increased from 0.017 to **0.743**, and residual SE decreased to **17.796**.
+
+-**Formula:**$$\widehat{\text{easr}} = 3504.2792 - 1.6767 \cdot \text{year} + \gamma_i$$
 - **Actual vs Predicted:** Points closer to the fitting line indicate smaller fitting errors.
 - **Conclusion:** Regional differences explain much of the variation in the selected areas.
 - **Limit**: However, it assumes the same annual trend for all regions, which may not fully capture regional differences over time.
@@ -620,9 +620,9 @@ ggplot(
     plot.title = element_text(face = "bold")
   )
 ```
-
 - **Model 3(Additive):** Assumes a constant mortality gap. The sex gap widens from **3.45** (0-44 years) to **419.57** (75plus years) per 100,000.
 - **Model 4(Interaction):** Adding an age-sex interaction term significantly improves model fit ($F = 136.84$, $p < 2.2 \times 10^{-16}$).
+
 
 ---
 ### Demographic Model Comparison and Diagnostics

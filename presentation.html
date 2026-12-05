@@ -4,7 +4,7 @@
     <title>Heart Disease Mortality in Scotland</title>
     <meta charset="utf-8" />
     <meta name="author" content="  Kitty Hou, Zihan Kong, Wenjie Li, Zhuohang Li" />
-    <meta name="date" content="2026-12-04" />
+    <meta name="date" content="2026-12-05" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link rel="stylesheet" href="xaringan-themer.css" type="text/css" />
   </head>
@@ -25,7 +25,7 @@ class: center, middle, inverse, title-slide
 ### University of Edinburgh
 ]
 .date[
-### 2026-12-04
+### 2026-12-05
 ]
 
 ---
@@ -123,7 +123,10 @@ class: center, middle, inverse, title-slide
 
 - **Subset analysis:** We compared the 5 highest-mortality authorities vs. the five lowest-mortality authorities. 
 
-- ** Regional Disparity:** High-mortality areas (e.g. East Ayrshire, Glasgow City) experienced nearly **double** the rate of lowest-mortality areas.
+- **Regional Disparity:** High-mortality areas (e.g. East Ayrshire, Glasgow City) experienced nearly 
+
+- **double** the rate of lowest-mortality areas.
+
 - **Persistence:** This regional gap persisted throughout 2015–2023.
 
 ---
@@ -132,7 +135,7 @@ class: center, middle, inverse, title-slide
 
 ### Regional Modelling: Simple vs. Multiple Linear Regression
 
-### Regional Modelling: Simple Linear Regression (Model 1)
+#### Regional Modelling: Simple Linear Regression (Model 1)
 
 
 
@@ -146,24 +149,22 @@ class: center, middle, inverse, title-slide
 - **Model fit:** `\(R^2 = 0.017\)`, `\(p = 0.216\)`.
 
 - **Limitation:** The data points are widely spread. Year alone cannot fully explain the variation.
+- **Formula:** `$$\widehat{\text{easr}} = 3521.504 - 1.677 \cdot \text{year}$$`
 ]
 
 ---
-
-### Regional Modelling: Multiple Linear Regression (Model 2)
-
-
+#### Regional Modelling: Multiple Linear Regression (Model 2)
 
 .pull-left[
 &lt;img src="presentation_files/figure-html/multiple-regression-plot-1.png" alt="" width="100%" /&gt;
 ]
-
 .pull-right[
 &lt;img src="presentation_files/figure-html/predicted-vs-actual-1.png" alt="" width="100%" /&gt;
 ]
-
 - **Model 2 (Year + Area):** Ten Council Areas (top 5 and bottom 5); same slope, different intercepts.
 - **Model fit:** `\(R^2\)` increased from 0.017 to **0.743**, and residual SE decreased to **17.796**.
+
+-**Formula:**$$\widehat{\text{easr}} = 3504.2792 - 1.6767 \cdot \text{year} + \gamma_i$$
 - **Actual vs Predicted:** Points closer to the fitting line indicate smaller fitting errors.
 - **Conclusion:** Regional differences explain much of the variation in the selected areas.
 - **Limit**: However, it assumes the same annual trend for all regions, which may not fully capture regional differences over time.
@@ -178,9 +179,9 @@ class: center, middle, inverse, title-slide
 
 
 &lt;img src="presentation_files/figure-html/demographic-model-comparison-1.png" alt="" width="100%" /&gt;
-
 - **Model 3(Additive):** Assumes a constant mortality gap. The sex gap widens from **3.45** (0-44 years) to **419.57** (75plus years) per 100,000.
 - **Model 4(Interaction):** Adding an age-sex interaction term significantly improves model fit (`\(F = 136.84\)`, `\(p &lt; 2.2 \times 10^{-16}\)`).
+
 
 ---
 ### Demographic Model Comparison and Diagnostics
